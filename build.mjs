@@ -15,7 +15,11 @@ if (!source || !password) {
   process.exit(1);
 }
 const ITERATIONS = 600000;
-const html = readFileSync(source, "utf8");
+// the readable source leaves a marker for the Supabase library (vendor/supabase.js, MIT licence)
+const lib = readFileSync(new URL("./vendor/supabase.js", import.meta.url), "utf8").replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "<\\!--");
+let html = readFileSync(source, "utf8");
+if (!html.includes("/*__LIB__*/")) { console.error("Library marker missing in the source."); process.exit(1); }
+html = html.replace("/*__LIB__*/", () => lib);
 if (html.includes("�")) { console.error("Source contains a replacement character (U+FFFD) — fix first."); process.exit(1); }
 
 // The salt is generated once and kept in salt.txt (it is public anyway: it also sits inside index.html).

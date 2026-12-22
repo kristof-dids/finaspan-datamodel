@@ -7,7 +7,9 @@ GitHub Pages is static hosting, so the login cannot run on a server. The app its
 `index.html` only contains the login page and the encrypted app. The readable source is **not**
 in this repository. With a short password the protection is basic: do not add sensitive data.
 
-Changes made in the app are stored in the visitor's own browser (localStorage). Use Export/Import to move them.
+Changes are shared live between everyone who is logged in. Each change is encrypted in the browser
+and stored in a Supabase project; the database only holds unreadable records. Access keys are part of
+the encrypted app, so they are not in this repository.
 
 ## Update or change the password
 
